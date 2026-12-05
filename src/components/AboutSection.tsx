@@ -9,7 +9,7 @@ export function AboutSection() {
           index="01"
           label="Tentang Kami"
           title="Kualitas kerja logam diukur dari ketepatan sudut dan kejujuran material."
-          description="Berdiri di Wonosari, Gunungkidul, Ruang Setara tumbuh dari prinsip bengkel kerja yang mengutamakan kerapian sambungan, kekuatan struktur, dan keterbukaan spesifikasi."
+          description="Berdiri di Koripan, Ponjong, Gunungkidul, Ruang Setara tumbuh dari prinsip bengkel kerja yang mengutamakan kerapian sambungan, kekuatan struktur, dan keterbukaan spesifikasi."
           theme="dark"
         />
 

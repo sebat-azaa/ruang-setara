@@ -12,12 +12,12 @@ export function HeroSection() {
             <div className="inline-flex items-center gap-3 border border-white/20 bg-[#0A0A0A]/65 backdrop-blur-sm px-3 py-1.5">
               <span className="w-1.5 h-1.5 bg-[#D97706]" />
               <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-200">
-                Wonosari, Gunungkidul · Yogyakarta
+                Ponjong, Gunungkidul · Yogyakarta
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-semibold tracking-tight text-white leading-[1.05] drop-shadow-sm">
-              Presisi fabrikasi logam untuk arsitektur yang jujur.
+            <h1 className="text-4xl sm:text-5xl lg:text-[85px] font-semibold tracking-tight text-white leading-[1.05] drop-shadow-sm">
+              Ruang Setara Workshop Teknik
             </h1>
 
             <p className="text-base sm:text-lg text-neutral-200 leading-relaxed max-w-xl">

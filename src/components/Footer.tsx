@@ -81,7 +81,7 @@ export function Footer() {
             dilindungi.
           </p>
           <p className="font-mono uppercase tracking-wider">
-            Wonosari · Gunungkidul · Yogyakarta
+            Ponjong · Gunungkidul · Yogyakarta
           </p>
         </div>
       </div>

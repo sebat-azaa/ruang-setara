@@ -69,10 +69,10 @@ export const SITE_INFO = {
   brand: "Ruang Setara",
   tagline: "Bengkel Las & Fabrikasi Logam Presisi",
   region: "Gunungkidul & Daerah Istimewa Yogyakarta",
-  address: "Jl. Baron KM 4,5, Karangrejek, Wonosari, Gunungkidul, DIY 55814",
+  address: "Jl. Koripan 1, RT.01/RW.07, Pelataran, Sumbergiri, Kec. Ponjong, Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta 55892",
   hours: "Senin – Sabtu, 08.00 – 17.00 WIB",
-  phoneDisplay: "+62 812-2740-8890",
-  phoneRaw: "6281227408890",
+  phoneDisplay: "+62 838-5179-6859",
+  phoneRaw: "6283851796859",
   email: "halo@ruangsetara.id",
   coverageNote:
     "Layanan survei lokasi dan pemasangan mencakup seluruh Kabupaten Gunungkidul (Wonosari, Playen, Semanu, Paliyan, Patuk) hingga Sleman, Bantul, dan Kota Yogyakarta.",
@@ -92,7 +92,7 @@ export const ABOUT_METRICS: MetricItem[] = [
   {
     value: "DIY Coverage",
     label: "Gunungkidul – Yogyakarta",
-    detail: "Survei lapangan, fabrikasi di workshop Wonosari, hingga instalasi akhir.",
+    detail: "Survei lapangan, fabrikasi di workshop Ponjong, hingga instalasi akhir.",
   },
   {
     value: "SUS 304 / SNI",
@@ -169,7 +169,7 @@ export const PROJECTS: ProjectItem[] = [
     code: "RS-26/01",
     category: "Struktural & Kanopi",
     title: "Kanopi Bentang 6 Meter Tanpa Tiang Tengah",
-    location: "Wonosari, Gunungkidul",
+    location: "Ponjong, Gunungkidul",
     materialSpec: "Hollow 50×100×2.0 mm + Baseplate Angkur 10 mm",
     finishSpec: "Epoxy Zinc Chromate + Duco Matte Hitam",
     outcome:
@@ -298,7 +298,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-1",
     question: "Apakah survei lokasi ke Gunungkidul dan Yogyakarta dikenakan biaya?",
     answer:
-      "Survei dan pengukuran awal untuk wilayah Wonosari, Gunungkidul, serta area Yogyakarta (Sleman, Bantul, Kota) tidak dikenakan biaya apabila jadwal disesuaikan dengan rute tim kami.",
+      "Survei dan pengukuran awal untuk wilayah Ponjong, Gunungkidul, serta area Yogyakarta (Sleman, Bantul, Kota) tidak dikenakan biaya apabila jadwal disesuaikan dengan rute tim kami.",
   },
   {
     id: "faq-2",
