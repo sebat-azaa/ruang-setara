@@ -1,6 +1,48 @@
-import type { ProjectItem } from "@/data/workshop";
+"use client";
 
-export function PortfolioDiagram({ type }: { type: ProjectItem["diagramType"] }) {
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import type { DiagramType } from "@/types/cms";
+
+interface PortfolioDiagramProps {
+  type: DiagramType;
+  imageUrl?: string | null;
+  alt?: string;
+}
+
+export function PortfolioDiagram({
+  type,
+  imageUrl,
+  alt = "Dokumentasi proyek Ruang Setara",
+}: PortfolioDiagramProps) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [imageUrl]);
+
+  const trimmedUrl = imageUrl?.trim() ?? "";
+
+  if (trimmedUrl && !imgFailed) {
+    return (
+      <div className="relative w-full h-36 bg-[#0A0A0A] border-b border-[#262626] overflow-hidden">
+        <Image
+          src={trimmedUrl}
+          alt={alt}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          unoptimized={trimmedUrl.startsWith("http")}
+          onError={() => setImgFailed(true)}
+          className="object-cover"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/50 via-transparent to-transparent pointer-events-none"
+          aria-hidden="true"
+        />
+      </div>
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 320 140"

@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Outfit, Jura, JetBrains_Mono } from "next/font/google";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { PageBackground } from "@/components/PageBackground";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-outfit",
+  display: "swap",
+});
+
+const jura = Jura({
+  subsets: ["latin"],
+  variable: "--font-jura",
   display: "swap",
 });
 
@@ -34,9 +43,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans bg-[#0A0A0A] text-[#0A0A0A] selection:bg-[#B45309] selection:text-white">
-        {children}
+    <html
+      lang="id"
+      className={`${outfit.variable} ${jura.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="font-jura bg-[#0A0A0A] text-[#0A0A0A] selection:bg-[#B45309] selection:text-white">
+        <div className="relative min-h-screen flex flex-col">
+          <PageBackground />
+          <div className="relative z-10 min-h-screen flex flex-col">
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+        </div>
       </body>
     </html>
   );

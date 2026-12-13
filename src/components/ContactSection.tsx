@@ -65,7 +65,7 @@ export function ContactSection() {
                   <Phone className="w-3.5 h-3.5 text-[#B45309]" />
                   <span>WhatsApp Workshop</span>
                 </div>
-                <p className="text-base sm:text-lg font-semibold text-[#0A0A0A] tabular-nums">
+                <p className="font-mono text-base sm:text-lg font-semibold text-[#0A0A0A] tabular-nums">
                   {SITE_INFO.phoneDisplay}
                 </p>
               </div>
@@ -125,7 +125,7 @@ export function ContactSection() {
                   <MapPin className="w-3.5 h-3.5 text-[#B45309]" />
                   <span>Alamat Bengkel</span>
                 </div>
-                <p className="text-sm text-[#0A0A0A] leading-relaxed">
+                <p className="font-jura text-sm text-[#0A0A0A] leading-relaxed">
                   {SITE_INFO.address}
                 </p>
               </div>
@@ -157,7 +157,7 @@ export function ContactSection() {
               <p className="text-sm font-medium text-[#0A0A0A]">
                 {SITE_INFO.hours}
               </p>
-              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+              <p className="font-jura text-xs sm:text-sm text-neutral-600 leading-relaxed">
                 {SITE_INFO.coverageNote}
               </p>
               <a
@@ -177,7 +177,7 @@ export function ContactSection() {
               <span className="font-mono text-[11px] uppercase tracking-widest text-[#B45309]">
                 Formulir Ringkas Penawaran
               </span>
-              <h3 className="text-xl font-semibold tracking-tight text-[#0A0A0A] mt-1">
+              <h3 className="font-gilroy text-xl font-semibold tracking-tight text-[#0A0A0A] mt-1">
                 Kirim Detail Kebutuhan ke WhatsApp
               </h3>
             </div>
@@ -266,7 +266,7 @@ export function ContactSection() {
                 </p>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium bg-[#B45309] text-white hover:bg-[#92400E] transition-colors"
+                  className="font-gilroy inline-flex items-center gap-2 px-6 py-3 text-sm font-medium bg-[#B45309] text-white hover:bg-[#92400E] transition-colors"
                 >
                   <span>Kirim via WhatsApp</span>
                   <ArrowUpRight className="w-4 h-4" />

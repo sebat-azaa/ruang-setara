@@ -23,10 +23,10 @@ export function ProcessSection() {
                 <span className="inline-block font-mono text-2xl font-semibold text-[#B45309] tabular-nums">
                   {item.step}
                 </span>
-                <h3 className="text-lg font-semibold tracking-tight text-[#0A0A0A]">
+                <h3 className="font-gilroy text-lg font-semibold tracking-tight text-[#0A0A0A]">
                   {item.title}
                 </h3>
-                <p className="text-sm text-neutral-600 leading-relaxed">
+                <p className="font-jura text-sm text-neutral-600 leading-relaxed">
                   {item.description}
                 </p>
               </div>
@@ -35,7 +35,7 @@ export function ProcessSection() {
                 <span className="block font-mono text-[10px] uppercase tracking-widest text-neutral-500">
                   Keluaran Tahap
                 </span>
-                <span className="text-xs font-medium text-[#0A0A0A] mt-1 block">
+                <span className="font-jura text-xs font-medium text-[#0A0A0A] mt-1 block">
                   {item.deliverable}
                 </span>
               </div>
@@ -61,13 +61,13 @@ export function ProcessSection() {
                     {qc.code}
                   </span>
                 </div>
-                <h4 className="text-base font-semibold text-[#0A0A0A]">
+                <h4 className="font-gilroy text-base font-semibold text-[#0A0A0A]">
                   {qc.title}
                 </h4>
-                <p className="text-xs font-medium text-neutral-800 bg-[#FAFAFA] border border-[#E5E5E5] px-3 py-2">
+                <p className="font-jura text-xs font-medium text-neutral-800 bg-[#FAFAFA] border border-[#E5E5E5] px-3 py-2">
                   Target: {qc.standard}
                 </p>
-                <p className="text-sm text-neutral-600 leading-relaxed">
+                <p className="font-jura text-sm text-neutral-600 leading-relaxed">
                   {qc.method}
                 </p>
               </div>

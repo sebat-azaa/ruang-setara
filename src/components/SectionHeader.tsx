@@ -33,7 +33,7 @@ export function SectionHeader({
       </div>
       <div className="lg:col-span-8 space-y-4">
         <h2
-          className={`text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.12] ${
+          className={`font-gilroy text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.12] ${
             isDark ? "text-white" : "text-[#0A0A0A]"
           }`}
         >
@@ -41,7 +41,7 @@ export function SectionHeader({
         </h2>
         {description ? (
           <p
-            className={`text-base sm:text-lg leading-relaxed max-w-2xl ${
+            className={`font-jura text-base sm:text-lg leading-relaxed max-w-2xl ${
               isDark ? "text-neutral-400" : "text-neutral-600"
             }`}
           >

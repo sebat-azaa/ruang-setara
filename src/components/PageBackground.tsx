@@ -1,39 +1,137 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
+import { supabase } from "@/lib/supabaseClient";
+import {
+  SECTION_BACKGROUND_META,
+  type SectionKey,
+  type SiteBackground,
+} from "@/types/cms";
 
-interface BackgroundPhoto {
+interface BackgroundSlot {
+  slotKey: string;
   src: string;
+  overlayOpacity: number;
   objectPosition: string;
 }
 
-const WORKSHOP_PHOTOS: BackgroundPhoto[] = [
-  { src: "/images/workshop/workshop-1.jpg", objectPosition: "center 40%" }, // 0: IMG_2900
-  { src: "/images/workshop/workshop-2.jpg", objectPosition: "center 36%" }, // 1: IMG_2905
-  { src: "/images/workshop/workshop-4.jpg", objectPosition: "center 45%" }, // 2: IMG_2874
-  { src: "/images/workshop/workshop-3.jpg", objectPosition: "center 42%" }, // 3: IMG_2902
-  { src: "/images/workshop/workshop-5.jpg", objectPosition: "center 45%" }, // 4: IMG_2876
-  { src: "/images/workshop/workshop-6.jpg", objectPosition: "center 48%" }, // 5: IMG_2885
+const DEFAULT_SLOTS: BackgroundSlot[] = [
+  {
+    slotKey: "hero",
+    src: SECTION_BACKGROUND_META.hero.defaultImage,
+    overlayOpacity: SECTION_BACKGROUND_META.hero.defaultOpacity,
+    objectPosition: "center 40%",
+  },
+  {
+    slotKey: "about",
+    src: SECTION_BACKGROUND_META.about.defaultImage,
+    overlayOpacity: SECTION_BACKGROUND_META.about.defaultOpacity,
+    objectPosition: "center 36%",
+  },
+  {
+    slotKey: "services",
+    src: SECTION_BACKGROUND_META.services.defaultImage,
+    overlayOpacity: SECTION_BACKGROUND_META.services.defaultOpacity,
+    objectPosition: "center 45%",
+  },
+  {
+    slotKey: "portfolio",
+    src: SECTION_BACKGROUND_META.portfolio.defaultImage,
+    overlayOpacity: SECTION_BACKGROUND_META.portfolio.defaultOpacity,
+    objectPosition: "center 42%",
+  },
+  {
+    slotKey: "process",
+    src: "/images/workshop/workshop-5.jpg",
+    overlayOpacity: 0.45,
+    objectPosition: "center 45%",
+  },
+  {
+    slotKey: "faq",
+    src: "/images/workshop/workshop-6.jpg",
+    overlayOpacity: 0.45,
+    objectPosition: "center 48%",
+  },
+  {
+    slotKey: "contact",
+    src: SECTION_BACKGROUND_META.contact.defaultImage,
+    overlayOpacity: SECTION_BACKGROUND_META.contact.defaultOpacity,
+    objectPosition: "center 40%",
+  },
 ];
 
-const SECTION_PHOTO_MAP: { id: string; photoIndex: number }[] = [
-  { id: "beranda", photoIndex: 0 },
-  { id: "tentang", photoIndex: 1 },
-  { id: "layanan", photoIndex: 2 },
-  { id: "proyek", photoIndex: 3 },
-  { id: "proses", photoIndex: 4 },
-  { id: "faq", photoIndex: 5 },
-  { id: "kontak", photoIndex: 0 },
+const ROUTE_DEFAULT_SLOT: Record<string, string> = {
+  "/": "hero",
+  "/tentang": "about",
+  "/layanan": "services",
+  "/proyek": "portfolio",
+  "/proses": "process",
+  "/kontak": "contact",
+  "/admin": "hero",
+};
+
+const SECTION_ID_TO_SLOT: { id: string; slotKey: string }[] = [
+  { id: "beranda", slotKey: "hero" },
+  { id: "tentang", slotKey: "about" },
+  { id: "layanan", slotKey: "services" },
+  { id: "proyek", slotKey: "portfolio" },
+  { id: "proses", slotKey: "process" },
+  { id: "faq", slotKey: "faq" },
+  { id: "kontak", slotKey: "contact" },
 ];
 
 /**
  * Fixed full-viewport parallax background that switches workshop photos strictly
- * based on the active section in view (no automatic timer).
+ * based on the current route and active section in view, reading dynamic overrides
+ * from Supabase `site_backgrounds` with safe fallback to local workshop images.
  */
 export function PageBackground() {
+  const pathname = usePathname();
   const parallaxRef = useRef<HTMLDivElement>(null);
-  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+
+  const [slots, setSlots] = useState<BackgroundSlot[]>(DEFAULT_SLOTS);
+  const [activeSlotKey, setActiveSlotKey] = useState<string>(
+    () => ROUTE_DEFAULT_SLOT[pathname] ?? "hero"
+  );
+  const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+
+    supabase
+      .from("site_backgrounds")
+      .select("section_key, image_url, overlay_opacity")
+      .then(({ data, error }) => {
+        if (!active || error || !data || data.length === 0) return;
+
+        const byKey = new Map<SectionKey, SiteBackground>();
+        for (const row of data as SiteBackground[]) {
+          byKey.set(row.section_key, row);
+        }
+
+        setSlots(
+          DEFAULT_SLOTS.map((slot) => {
+            const override = byKey.get(slot.slotKey as SectionKey);
+            if (!override) return slot;
+            return {
+              ...slot,
+              src: override.image_url?.trim() || slot.src,
+              overlayOpacity:
+                typeof override.overlay_opacity === "number"
+                  ? Math.min(Math.max(override.overlay_opacity, 0), 1)
+                  : slot.overlayOpacity,
+            };
+          })
+        );
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -58,19 +156,17 @@ export function PageBackground() {
         );
       }
 
-      let nextPhotoIndex = SECTION_PHOTO_MAP[0].photoIndex;
-      for (const entry of SECTION_PHOTO_MAP) {
+      let nextSlot = ROUTE_DEFAULT_SLOT[pathname] ?? "hero";
+      for (const entry of SECTION_ID_TO_SLOT) {
         const el = document.getElementById(entry.id);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
         if (rect.top <= viewportTrigger) {
-          nextPhotoIndex = entry.photoIndex;
+          nextSlot = entry.slotKey;
         }
       }
 
-      setActivePhotoIndex((prev) =>
-        prev === nextPhotoIndex ? prev : nextPhotoIndex
-      );
+      setActiveSlotKey((prev) => (prev === nextSlot ? prev : nextSlot));
     };
 
     const handleScroll = () => {
@@ -90,7 +186,10 @@ export function PageBackground() {
         window.cancelAnimationFrame(frameId);
       }
     };
-  }, []);
+  }, [pathname]);
+
+  const activeSlot =
+    slots.find((slot) => slot.slotKey === activeSlotKey) ?? slots[0];
 
   return (
     <div
@@ -105,32 +204,45 @@ export function PageBackground() {
             "translate3d(0, calc(var(--parallax-progress, 0) * -8%), 0) scale(1.04)",
         }}
       >
-        {WORKSHOP_PHOTOS.map((photo, index) => {
-          const isActive = index === activePhotoIndex;
+        {slots.map((slot) => {
+          const isActive = slot.slotKey === activeSlotKey;
+          const fallbackSlot =
+            DEFAULT_SLOTS.find((d) => d.slotKey === slot.slotKey) ?? DEFAULT_SLOTS[0];
+          const resolvedSrc = failedSrcs[slot.slotKey] ? fallbackSlot.src : slot.src;
+
           return (
             <div
-              key={photo.src}
+              key={slot.slotKey}
               className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
                 isActive ? "opacity-100" : "opacity-0"
               }`}
             >
               <Image
-                src={photo.src}
+                src={resolvedSrc}
                 alt=""
                 fill
                 sizes="100vw"
-                priority={index === 0}
+                priority={slot.slotKey === "hero"}
                 quality={85}
+                unoptimized={resolvedSrc.startsWith("http")}
+                onError={() =>
+                  setFailedSrcs((prev) =>
+                    prev[slot.slotKey] ? prev : { ...prev, [slot.slotKey]: true }
+                  )
+                }
                 className="object-cover"
-                style={{ objectPosition: photo.objectPosition }}
+                style={{ objectPosition: slot.objectPosition }}
               />
             </div>
           );
         })}
       </div>
 
-      {/* Atmospheric vignette for consistent contrast across light and dark sections */}
-      <div className="absolute inset-0 bg-[#0A0A0A]/40" />
+      {/* Dynamic overlay opacity per section from Supabase / default meta */}
+      <div
+        className="absolute inset-0 bg-[#0A0A0A] transition-opacity duration-700"
+        style={{ opacity: activeSlot.overlayOpacity }}
+      />
       <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/55 via-transparent to-[#0A0A0A]/70" />
     </div>
   );

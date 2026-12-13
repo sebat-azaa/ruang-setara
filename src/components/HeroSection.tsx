@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 export function HeroSection() {
@@ -16,11 +17,11 @@ export function HeroSection() {
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[85px] font-semibold tracking-tight text-white leading-[1.05] drop-shadow-sm">
+            <h1 className="font-gilroy text-4xl sm:text-5xl lg:text-[85px] font-semibold tracking-tight text-white leading-[1.05] drop-shadow-sm">
               Ruang Setara Workshop Teknik
             </h1>
 
-            <p className="text-base sm:text-lg text-neutral-200 leading-relaxed max-w-xl">
+            <p className="font-jura text-base sm:text-lg text-neutral-200 leading-relaxed max-w-xl">
               <strong className="font-semibold text-white">Ruang Setara</strong> adalah
               bengkel las dan fabrikasi logam khusus di Gunungkidul &amp; Yogyakarta.
               Kami mengerjakan pengelasan besi, stainless steel, las TIG presisi,
@@ -28,20 +29,20 @@ export function HeroSection() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                href="#layanan"
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium bg-[#B45309] text-white hover:bg-[#92400E] transition-colors"
+              <Link
+                href="/layanan"
+                className="font-gilroy inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium bg-[#B45309] text-white hover:bg-[#92400E] transition-colors"
               >
                 <span>Lihat Layanan</span>
                 <ArrowDownRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#kontak"
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium border border-white/70 bg-[#0A0A0A]/40 backdrop-blur-sm text-white hover:bg-white hover:text-[#0A0A0A] transition-colors"
+              </Link>
+              <Link
+                href="/kontak"
+                className="font-gilroy inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium border border-white/70 bg-[#0A0A0A]/40 backdrop-blur-sm text-white hover:bg-white hover:text-[#0A0A0A] transition-colors"
               >
                 <span>Konsultasi Proyek</span>
                 <ArrowUpRight className="w-4 h-4" />
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -183,7 +184,7 @@ export function HeroSection() {
                   <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
                     Material
                   </p>
-                  <p className="text-xs font-medium text-[#0A0A0A] mt-1">
+                  <p className="font-jura text-xs font-medium text-[#0A0A0A] mt-1">
                     Besi &amp; SUS 304
                   </p>
                 </div>
@@ -191,7 +192,7 @@ export function HeroSection() {
                   <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
                     Metode
                   </p>
-                  <p className="text-xs font-medium text-[#0A0A0A] mt-1">
+                  <p className="font-jura text-xs font-medium text-[#0A0A0A] mt-1">
                     TIG / MIG / SMAW
                   </p>
                 </div>
@@ -199,7 +200,7 @@ export function HeroSection() {
                   <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
                     Area Kerja
                   </p>
-                  <p className="text-xs font-medium text-[#0A0A0A] mt-1">
+                  <p className="font-jura text-xs font-medium text-[#0A0A0A] mt-1">
                     Gunungkidul–DIY
                   </p>
                 </div>

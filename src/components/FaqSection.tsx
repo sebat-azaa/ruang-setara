@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import Link from "next/link";
+import { Plus, Minus, ArrowUpRight } from "lucide-react";
 import { FAQS } from "@/data/workshop";
 import { SectionHeader } from "@/components/SectionHeader";
 
@@ -25,7 +26,7 @@ export function FaqSection() {
               <span className="font-mono text-[11px] uppercase tracking-widest text-[#D97706]">
                 Komitmen Workshop
               </span>
-              <ul className="space-y-3 text-sm text-neutral-300">
+              <ul className="font-jura space-y-3 text-sm text-neutral-300">
                 <li className="pb-3 border-b border-[#262626]">
                   Transparansi spesifikasi profil dan ketebalan besi dalam RAB tertulis.
                 </li>
@@ -37,6 +38,14 @@ export function FaqSection() {
                 </li>
               </ul>
             </div>
+
+            <Link
+              href="/kontak"
+              className="font-gilroy w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-medium bg-[#B45309] text-white hover:bg-[#92400E] transition-colors"
+            >
+              <span>Jadwalkan Survei Lokasi</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
           </div>
 
           <div className="lg:col-span-8 border-t border-[#262626]">
@@ -50,7 +59,7 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     className="w-full py-6 flex items-start justify-between gap-6 text-left group focus:outline-none"
                   >
-                    <span className="text-base sm:text-lg font-medium text-white group-hover:text-[#D97706] transition-colors">
+                    <span className="font-gilroy text-base sm:text-lg font-medium text-white group-hover:text-[#D97706] transition-colors">
                       {item.question}
                     </span>
                     <span className="shrink-0 mt-1 p-1 border border-[#262626] text-neutral-400 group-hover:border-[#D97706] group-hover:text-[#D97706] transition-colors">
@@ -64,7 +73,7 @@ export function FaqSection() {
 
                   {isOpen ? (
                     <div className="pb-6 pr-10">
-                      <p className="text-sm sm:text-[15px] text-neutral-400 leading-relaxed">
+                      <p className="font-jura text-sm sm:text-[15px] text-neutral-400 leading-relaxed">
                         {item.answer}
                       </p>
                     </div>

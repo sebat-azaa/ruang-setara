@@ -57,12 +57,12 @@ export interface FaqItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Beranda", href: "#beranda" },
-  { label: "Tentang", href: "#tentang" },
-  { label: "Layanan", href: "#layanan" },
-  { label: "Proyek", href: "#proyek" },
-  { label: "Proses & Kualitas", href: "#proses" },
-  { label: "Kontak", href: "#kontak" },
+  { label: "Beranda", href: "/" },
+  { label: "Tentang", href: "/tentang" },
+  { label: "Layanan", href: "/layanan" },
+  { label: "Proyek", href: "/proyek" },
+  { label: "Proses & Kualitas", href: "/proses" },
+  { label: "Kontak", href: "/kontak" },
 ];
 
 export const SITE_INFO = {
